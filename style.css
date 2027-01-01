@@ -126,6 +126,15 @@ figcaption{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding-top:
 .grid .info{padding-top:8px}.grid img{margin-top:-120px;border-radius:50vw 50vw 14px 14px;width:100%;aspect-ratio:4/5;object-fit:cover}
 address{font-style:normal;font-weight:700;font-size:clamp(21px,2.1vw,32px);line-height:1.5}
 dl{display:grid;grid-template-columns:auto 1fr;gap:6px 28px;margin:28px 0 36px;font-size:18px}dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* instagram */
+.insta{background:var(--green-l)}.insta h2{color:var(--green)}.insta[hidden]{display:none}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,36px);margin-top:clamp(32px,4vw,60px)}
+.posts a{display:block;text-decoration:none}.posts img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:14px;background:#c9d8c4}
+.posts time{display:block;margin-top:14px;font-weight:700}
+.posts p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:var(--soft);font:400 16px/1.6 "Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}.posts a:hover p{text-decoration:underline}
+
 footer{background:var(--red);color:var(--cream);padding:44px var(--pad);display:flex;flex-wrap:wrap;gap:8px 40px}footer p:first-child{font-weight:700}footer a{margin-right:20px}.small{font-size:15px}
 .bar{display:none}
 
@@ -145,6 +154,7 @@ footer{background:var(--red);color:var(--cream);padding:44px var(--pad);display:
   .seg.big button{min-width:0;flex:1}.bill{min-height:370px}
   .room img{order:0}.grid img{margin-top:0}
   .side{display:grid;gap:10px}.side li{display:flex;justify-content:space-between}
+  .posts{grid-template-columns:1fr 1fr;row-gap:28px}.posts li:first-child{grid-column:1/-1}.posts li:first-child img{aspect-ratio:1}
   footer{padding-bottom:110px}
   .bar{display:flex;align-items:center;justify-content:center;position:fixed;z-index:8;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));height:56px;border-radius:28px;background:var(--red);color:var(--cream);border:2px solid var(--cream);font-weight:700;text-decoration:none;box-shadow:0 10px 26px rgb(20 20 10/.35);translate:0 110px;transition:translate .4s var(--out)}
   .bar.show{translate:0 0}

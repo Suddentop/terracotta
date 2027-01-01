@@ -40,3 +40,20 @@ nb.forEach(x=>x.onclick=()=>{press(nb,x);bill(+x.dataset.n)});bill(2);
 const now=()=>{const d=new Date(Date.now()+324e5),t=d.getUTCHours()*60+d.getUTCMinutes(),w=d.getUTCDay()%6===0,br=w?960:930;
   const s=t<660?'오늘은 11:00에 엽니다':t<br?`지금 영업 중, ${w?'16:00':'15:30'}부터 브레이크타임`:t<1020?'브레이크타임, 17:00에 다시 엽니다':t<1260?'지금 영업 중, 21:00까지':'오늘 영업은 끝났습니다. 내일 11:00에 엽니다';
   const n=$('#now');n.textContent=s;n.hidden=false};now();setInterval(now,6e4);
+
+// 인스타그램 최신 글 3개. index.html의 data-feed에 Behold JSON 주소가 있을 때만, 페이지 아래쪽에 왔을 때 불러온다.
+// 주소가 없거나 불러오지 못하면 구역을 숨긴 채로 둔다.
+const insta=$('#insta');
+const loadPosts=async()=>{try{
+  const r=await fetch(insta.dataset.feed);if(!r.ok)return;
+  const pic=p=>p.sizes?.medium?.mediaUrl||p.thumbnailUrl||(p.mediaType!=='VIDEO'&&p.mediaUrl);
+  const posts=(await r.json()).posts.filter(p=>pic(p)&&/^https:\/\/www\.instagram\.com\//.test(p.permalink)).sort((x,y)=>new Date(y.timestamp)-new Date(x.timestamp)).slice(0,3);
+  if(!posts.length)return;
+  $('#posts').replaceChildren(...posts.map(p=>{
+    const li=document.createElement('li'),a=document.createElement('a'),i=new Image(),t=document.createElement('time'),c=document.createElement('p'),d=new Date(p.timestamp);
+    a.href=p.permalink;a.target='_blank';a.rel='noopener';
+    i.alt=p.altText||'인스타그램 게시물 사진';i.src=pic(p);i.onerror=()=>{li.remove();if(!$('#posts').children.length)insta.hidden=true};
+    t.dateTime=p.timestamp;t.textContent=d.toLocaleDateString('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'long',day:'numeric'});
+    c.textContent=(p.prunedCaption??p.caption??'').trim();a.append(i,t,c);li.append(a);return li}));
+  insta.hidden=false}catch{}};
+if(insta.dataset.feed)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();loadPosts()}},{rootMargin:'300px'}).observe($('#visit'));

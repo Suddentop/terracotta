@@ -7,6 +7,7 @@
 - `style.css` 디자인
 - `assets/pizza` 마르게리따 사진과, 메뉴 설명을 보고 그린 나머지 피자 일러스트
 - `assets/photo` 매장이 공개한 사진
+- 인스타그램 최신 글: `index.html`의 `#insta` 구역 `data-feed`에 Behold(behold.so) JSON 피드 주소를 넣으면 최신 글 3개가 보입니다. 비어 있거나 불러오지 못하면 구역이 숨겨집니다. 피드 주소는 공개되어도 되는 값이며, 인스타그램 토큰은 이 저장소에 넣지 않습니다.
 
 글꼴은 페이지에 쓰인 글자만 남긴 부분 글꼴입니다. 새 글자가 들어가면 기본 글꼴로 보일 수 있습니다.
 Hahmlet, Pretendard (SIL Open Font License 1.1)
