@@ -141,8 +141,9 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 28px;margin:28px 0 36px;f
 .career li:last-child .yr,.career li:last-child b{color:var(--red)}
 .career li:first-child{grid-template-columns:96px 1fr auto}.career .logo{grid-column:3;grid-row:1/span 2;align-self:center;width:150px;height:auto;padding:12px 14px;background:#fff;border-radius:8px}
 .career li:first-child .ds{grid-column:2;grid-row:2}
-.past{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.8vw,28px)}
-@media(max-width:1180px){.past{grid-template-columns:1fr 1fr;row-gap:28px}}
+.past{grid-column:1/-1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(14px,1.5vw,24px)}
+@media(max-width:1180px){.past{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}}
+@media(max-width:700px){.past{grid-template-columns:repeat(2,minmax(0,1fr))}.past figure:first-child{grid-column:1/-1}}
 .chef .note{grid-column:1/-1;margin-top:calc(clamp(40px,6vw,110px)*-1 + 24px);font-size:14px;color:var(--soft)}
 .past img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px}
 .past figcaption{display:block;min-height:0}.past b{display:block;font-size:18px}.past span{display:block;color:var(--soft);font-size:16px}.past small{display:block;margin-top:4px;font-size:13px;color:var(--soft)}
