@@ -3,11 +3,12 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const press=(list,on)=>list.forEach(b=>b.setAttribute('aria-pressed',b===on));
 
 // 첫 화면 피자: 스크롤하면 굴러간다
-const pie=$('.pie'),bar=$('.bar'),hero=$('.hero');let tick=0;
+const pie=$('.pie'),bar=$('.bar'),up=$('#up'),hero=$('.hero');let tick=0;
 const onScroll=()=>{tick=0;const y=scrollY,h=hero.offsetHeight;
   if(!calm&&y<h*1.1)pie.style.transform=`rotate(${y*.11}deg)`;
   const v=$('#visit').getBoundingClientRect().top<innerHeight*.6;
-  bar.classList.toggle('show',y>h*.8&&!v)};
+  bar.classList.toggle('show',y>h*.8&&!v);up.classList.toggle('show',y>h*.6)};
+up.onclick=()=>{scrollTo({top:0});$('.skip').focus({preventScroll:true});$('.skip').blur()};
 addEventListener('scroll',()=>{tick||=requestAnimationFrame(onScroll)},{passive:true});onScroll();
 
 // 테라코타 파스타: 도우 뚜껑
