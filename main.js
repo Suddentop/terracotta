@@ -57,3 +57,10 @@ const loadPosts=async()=>{try{
     c.textContent=(p.prunedCaption??p.caption??'').trim();a.append(i,t,c);li.append(a);return li}));
   insta.hidden=false}catch{}};
 if(insta.dataset.feed)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();loadPosts()}},{rootMargin:'300px'}).observe($('#visit'));
+
+// 전화 버튼: 휴대폰은 바로 전화 연결, PC는 버튼에 번호를 크게 보여주고 누르면 번호를 복사한다
+const pc=matchMedia('(hover:hover) and (pointer:fine)');
+$$('.call').forEach(el=>{const s=$('span',el),label=s.textContent;let job;
+  el.addEventListener('click',async e=>{if(!pc.matches||!navigator.clipboard)return;e.preventDefault();
+    try{await navigator.clipboard.writeText('032-822-1113');s.textContent='번호를 복사했어요'}catch{location.href=el.href;return}
+    clearTimeout(job);job=setTimeout(()=>s.textContent=label,2200)})});

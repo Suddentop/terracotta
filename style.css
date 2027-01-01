@@ -19,6 +19,8 @@ section{padding:var(--gap) var(--pad)}
 .btn:hover{background:var(--ink);color:var(--cream)}.btn:active{transform:scale(.97)}
 .btn.line{background:none;border-color:currentColor;color:var(--ink)}.btn.line:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
 .sign .btn,.room .btn{background:var(--cream);color:var(--ink)}.sign .btn:hover,.room .btn:hover{background:var(--ink);color:var(--cream)}
+.call b{display:none}
+@media(hover:hover) and (pointer:fine){.call{flex-direction:column;gap:8px;min-height:92px;padding:0 34px;border-radius:46px;font-size:16px}.call b{display:block;font-size:30px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums;white-space:nowrap}.cta:has(.call){align-items:center}}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 em{font-style:normal;font-weight:700;font-size:13px;line-height:1;padding:4px 8px;margin-left:10px;border-radius:10px;background:var(--terra);color:#1d0d06;vertical-align:.16em;white-space:nowrap}
 .pr{font-variant-numeric:tabular-nums;font-weight:700}
@@ -160,3 +162,5 @@ footer{background:var(--red);color:var(--cream);padding:44px var(--pad);display:
   .bar.show{translate:0 0}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .spin,.js .spin .done{animation:none}*{transition-duration:.01s!important;transition-delay:0s!important}}
+
+@media(hover:hover) and (pointer:fine) and (min-width:821px) and (max-width:1300px),(hover:hover) and (pointer:fine) and (min-width:821px) and (max-height:800px){.hero .cta .line{display:none}.hero .call{min-height:78px;padding:0 26px}.hero .call b{font-size:25px}.lead{margin-bottom:16px}}
