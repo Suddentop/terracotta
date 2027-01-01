@@ -9,4 +9,4 @@
 - `assets/photo` 매장이 공개한 사진
 
 글꼴은 페이지에 쓰인 글자만 남긴 부분 글꼴입니다. 새 글자가 들어가면 기본 글꼴로 보일 수 있습니다.
-Gasoek One, Pretendard (SIL Open Font License 1.1)
+Hahmlet, Pretendard (SIL Open Font License 1.1)
