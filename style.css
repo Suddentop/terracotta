@@ -129,6 +129,15 @@ figcaption{display:grid;grid-template-columns:1fr auto;gap:2px 14px;padding-top:
 address{font-style:normal;font-weight:700;font-size:clamp(21px,2.1vw,32px);line-height:1.5}
 dl{display:grid;grid-template-columns:auto 1fr;gap:6px 28px;margin:28px 0 36px;font-size:18px}dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums}
 
+/* chef */
+.chef{background:var(--green-l);display:grid;grid-template-columns:1fr minmax(0,min(44vw,620px));gap:clamp(40px,6vw,110px);align-items:center}
+.chef h2{color:var(--green);font-size:clamp(31px,3.7vw,58px)}
+.who{font-size:18px}.who b{font:800 clamp(30px,2.6vw,40px)/1.2 Hahmlet,serif;margin-right:10px}
+.career{list-style:none;padding:0}
+.career li{display:grid;grid-template-columns:96px 1fr;padding:15px 0;border-top:2px solid rgb(14 86 49/.2)}.career li:first-child{border-top:0}
+.yr{grid-row:span 2;font:800 24px/1.35 Hahmlet,serif;color:var(--green)}.career b{font-size:20px;line-height:1.5}.career .ds{color:var(--soft);font-size:16px}
+.career li:last-child .yr,.career li:last-child b{color:var(--red)}
+
 /* instagram */
 .insta{background:var(--green-l)}.insta h2{color:var(--green)}.insta[hidden]{display:none}
 .top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px}
@@ -148,7 +157,7 @@ footer{background:var(--red);color:var(--cream);padding:44px var(--pad);display:
   .pie{width:min(92vw,45svh);top:auto;bottom:calc(158px + 1svh);right:-22vw}
   .intro{width:auto;right:var(--pad);bottom:22px}.lead{font-size:21px;margin-bottom:14px}.intro .btn{flex:1;padding:0 14px}.proof{margin-top:12px}
   .hero::after{content:"";position:absolute;z-index:2;inset:auto 0 0;height:250px;background:linear-gradient(transparent,var(--cream) 42%)}
-  .sign,.oven,.steak,.set,.room,.head,.cols,.grid{grid-template-columns:minmax(0,1fr)}
+  .chef,.sign,.oven,.steak,.set,.room,.head,.cols,.grid{grid-template-columns:minmax(0,1fr)}
   .oven{padding-bottom:0}.oven .txt{order:-1;padding-bottom:0}.arch{margin:0 8px}
   .pizza{display:block;padding-top:0}.stage{top:-34vw;width:88vw;margin:0 auto;z-index:2;translate:0 -12vw}.list{margin-top:-2vw}
   .list ul{margin:0 -12px}.pz{padding:14px 12px}
