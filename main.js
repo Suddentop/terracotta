@@ -1,0 +1,42 @@
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const press=(list,on)=>list.forEach(b=>b.setAttribute('aria-pressed',b===on));
+
+// 첫 화면 피자: 스크롤하면 굴러간다
+const pie=$('.pie'),bar=$('.bar'),hero=$('.hero');let tick=0;
+const onScroll=()=>{tick=0;const y=scrollY,h=hero.offsetHeight;
+  if(!calm&&y<h*1.1)pie.style.transform=`rotate(${y*.11}deg)`;
+  const v=$('#visit').getBoundingClientRect().top<innerHeight*.6;
+  bar.classList.toggle('show',y>h*.8&&!v)};
+addEventListener('scroll',()=>{tick||=requestAnimationFrame(onScroll)},{passive:true});onScroll();
+
+// 테라코타 파스타: 도우 뚜껑
+const dish=$('#dish'),crack=$('#crack');
+const lid=shut=>{dish.classList.toggle('shut',shut);crack.textContent=shut?'도우 열기':'도우 덮기'};
+if(!calm){lid(true);new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();setTimeout(()=>lid(false),900)}},{threshold:.65}).observe(dish)}
+crack.onclick=()=>lid(!dish.classList.contains('shut'));
+const sauce=$$('[data-s]');sauce.forEach(b=>b.onclick=()=>{press(sauce,b);const t=b.dataset.s==='t';
+  $('#dt').classList.toggle('on',t);$('#dc').classList.toggle('on',!t);
+  $('#sauce').textContent=t?'매콤한 토마토소스. 안 맵게도 됩니다.':'해산물을 넣은 부드러운 크림소스.'});
+
+// 피자 고르기
+const pz=$$('.pz'),turn=$('.turn');let [a,b]=[$('#pa'),$('#pb')],rot=0,job=0;b.hidden=false;b.style.opacity=0;
+pz.forEach(el=>{const src=`assets/pizza/${el.dataset.k}.webp`;
+  el.onpointerenter=()=>{new Image().src=src};
+  el.onclick=async()=>{press(pz,el);const id=++job;b.src=src;try{await b.decode()}catch{}
+    if(id!==job)return;b.style.opacity=1;a.style.opacity=0;[a,b]=[b,a];if(!calm)turn.style.transform=`rotate(${rot+=50}deg)`}});
+
+// 인원별 조합
+const won=n=>n.toLocaleString('ko-KR');
+const sets={2:[['리코타치즈 샐러드',19000],['테라코타-T',25000],['마르게리따',21000]],
+3:[['스테이크 샐러드',26000],['테라코타-C',25000],['듀에',22000],['풍기 리조또',22000]],
+4:[['리코타치즈 샐러드',19000],['살치살 스테이크',58000],['테라코타-T',25000],['리코타 루꼴라',25000],['티라미수',8000,2]],
+6:[['스테이크 샐러드',26000],['비스떼까',130000],['테라코타-T',25000],['화이트라구 파스타',24000],['옥수수 감베리',26000],['마르게리타 디 루꼴라',23000],['티라미수',8000,3]]};
+const nb=$$('[data-n]');const bill=n=>{let s=0;$('#bill').replaceChildren(...sets[n].map(([m,p,q=1])=>{s+=p*q;const li=document.createElement('li');li.innerHTML=`<span>${m}${q>1?' '+q+'개':''}</span><span>${won(p*q)}</span>`;return li}));
+  $('#sum').textContent=won(s)+'원';$('#per').textContent=`1인 약 ${won(Math.round(s/n/100)*100)}원`};
+nb.forEach(x=>x.onclick=()=>{press(nb,x);bill(+x.dataset.n)});bill(2);
+
+// 지금 영업 중인지 (한국 시간)
+const now=()=>{const d=new Date(Date.now()+324e5),t=d.getUTCHours()*60+d.getUTCMinutes(),w=d.getUTCDay()%6===0,br=w?960:930;
+  const s=t<660?'오늘은 11:00에 엽니다':t<br?`지금 영업 중, ${w?'16:00':'15:30'}부터 브레이크타임`:t<1020?'브레이크타임, 17:00에 다시 엽니다':t<1260?'지금 영업 중, 21:00까지':'오늘 영업은 끝났습니다. 내일 11:00에 엽니다';
+  const n=$('#now');n.textContent=s;n.hidden=false};now();setInterval(now,6e4);
