@@ -137,6 +137,11 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:6px 28px;margin:28px 0 36px;f
 .career li{display:grid;grid-template-columns:96px 1fr;padding:15px 0;border-top:2px solid rgb(14 86 49/.2)}.career li:first-child{border-top:0}
 .yr{grid-row:span 2;font:800 24px/1.35 Hahmlet,serif;color:var(--green)}.career b{font-size:20px;line-height:1.5}.career .ds{color:var(--soft);font-size:16px}
 .career li:last-child .yr,.career li:last-child b{color:var(--red)}
+.career li:first-child{grid-template-columns:96px 1fr auto}.career .logo{grid-column:3;grid-row:1/span 2;align-self:center;width:150px;height:auto;padding:12px 14px;background:#fff;border-radius:8px}
+.career li:first-child .ds{grid-column:2;grid-row:2}
+.past{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.4vw,36px)}
+.past img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:14px}
+.past figcaption{display:block;min-height:0}.past b{display:block;font-size:18px}.past span{display:block;color:var(--soft);font-size:16px}.past small{display:block;margin-top:4px;font-size:13px;color:var(--soft)}
 
 /* instagram */
 .insta{background:var(--green-l)}.insta h2{color:var(--green)}.insta[hidden]{display:none}
@@ -167,6 +172,7 @@ footer{background:var(--red);color:var(--cream);padding:44px var(--pad);display:
   .seg.big button{min-width:0;flex:1}.bill{min-height:370px}
   .room img{order:0}.grid img{margin-top:0}
   .side{display:grid;gap:10px}.side li{display:flex;justify-content:space-between}
+  .past{grid-template-columns:1fr;gap:28px}.career .logo{width:124px}
   .posts{grid-template-columns:1fr 1fr;row-gap:28px}.posts li:first-child{grid-column:1/-1}.posts li:first-child img{aspect-ratio:1}
   footer{padding-bottom:110px}
   .bar{display:flex;align-items:center;justify-content:center;position:fixed;z-index:8;left:16px;right:82px;bottom:calc(14px + env(safe-area-inset-bottom));height:56px;border-radius:28px;background:var(--red);color:var(--cream);border:2px solid var(--cream);font-weight:700;text-decoration:none;box-shadow:0 10px 26px rgb(20 20 10/.35);translate:0 110px;transition:translate .4s var(--out)}
